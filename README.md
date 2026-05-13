@@ -17,4 +17,4 @@ npm run build
 npm run start
 ```
 
-![BUILD](build-ascii.png)
+![BUILD](./build-ascii.png)
