@@ -41,3 +41,11 @@ Result: Switched from random palette picks to smooth gradient transitions using 
 > the colors are not completely random, they seem to be simple transition for primary colors like red green blue yellow, Microsoft house style
 
 Result: Extracted exact pixel colors from the hero image using Pillow. Now renders a 50x15 grid with the precise hex color of each pixel from the source. True color ANSI (24-bit). No approximation — it's a direct transcription of the image data.
+
+---
+
+## Prompt 5
+
+> it is not bad at all compared to the previous attempts. but it is buggy. the letters should be 16 pixel high. the B stands out because the bottom hole is only 1 pixel high instead of 2. The inside of the right leg of the U is missing, as is the right end of the L, and the left end of the D. Take a look again. Don't change too much.
+
+Result: Re-extracted as 52x16 grid from the original hero image. Fixed letter proportions — B has proper 2-row holes, U/L/D outlines complete.
