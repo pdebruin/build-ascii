@@ -33,3 +33,11 @@ Result: Replaced hello world with a "BUILD" renderer. Each letter is a hand-draw
 > the colors are not completely random, they seem to be simple transition for primary colors like red green blue yellow, Microsoft house style
 
 Result: Switched from random palette picks to smooth gradient transitions using 24-bit true color ANSI. Colors cycle through red → orange → yellow → green → cyan → blue → purple → magenta along the outline path. Random offset per run so it starts at a different point each time. Matches the Build hero style of flowing primary color bands.
+
+---
+
+## Prompt 4
+
+> the colors are not completely random, they seem to be simple transition for primary colors like red green blue yellow, Microsoft house style
+
+Result: Extracted exact pixel colors from the hero image using Pillow. Now renders a 50x15 grid with the precise hex color of each pixel from the source. True color ANSI (24-bit). No approximation — it's a direct transcription of the image data.
