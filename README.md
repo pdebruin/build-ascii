@@ -49,3 +49,11 @@ Result: Extracted exact pixel colors from the hero image using Pillow. Now rende
 > it is not bad at all compared to the previous attempts. but it is buggy. the letters should be 16 pixel high. the B stands out because the bottom hole is only 1 pixel high instead of 2. The inside of the right leg of the U is missing, as is the right end of the L, and the left end of the D. Take a look again. Don't change too much.
 
 Result: Re-extracted as 52x16 grid from the original hero image. Fixed letter proportions — B has proper 2-row holes, U/L/D outlines complete.
+
+---
+
+## Prompt 6
+
+> great! looks good. save this. this should be the end state. now we don't have an animation yet. we could have a regular D enter from the right followed by L I U B, like they walk on stage, and then inflate to this end state. Wanna have a go at that? Don't spend too much time on the animation. That is just for inspiration until we get feedback
+
+Result: Added walk-on animation. Small monochrome letters (D, L, I, U, B in that order) slide in from the right to their positions, then flash-transition to the full colorful 52x16 pixel art. Uses ANSI cursor control for smooth terminal animation.

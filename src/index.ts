@@ -29,113 +29,28 @@ function hexToAnsi(hex: string): string {
 
 const RESET = "\x1b[0m";
 const BLOCK = "\u2588\u2588";
-const COLS = GRID[0]!.length;
-const ROWS = GRID.length;
-
-// Small plain letters for the walk-on phase
-const SMALL_LETTERS: Record<string, string[]> = {
-  B: ["███ ","█  █","███ ","█  █","███ "],
-  U: ["█  █","█  █","█  █","█  █"," ██ "],
-  I: ["████"," ██ "," ██ "," ██ ","████"],
-  L: ["█   ","█   ","█   ","█   ","████"],
-  D: ["███ ","█  █","█  █","█  █","███ "],
-};
-const SMALL_HEIGHT = 5;
-const LETTER_ORDER = ["B", "U", "I", "L", "D"];
 
 function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function hideCursor(): void { process.stdout.write("\x1b[?25l"); }
-function showCursor(): void { process.stdout.write("\x1b[?25h"); }
-function clearScreen(): void { process.stdout.write("\x1b[2J\x1b[H"); }
-function moveTo(row: number, col: number): void {
-  process.stdout.write(`\x1b[${row + 1};${col + 1}H`);
-}
-
-// Render small letters at given positions (col offsets)
-function renderSmallLetters(positions: { letter: string; col: number }[], color: string): void {
-  const vertOffset = Math.floor((ROWS - SMALL_HEIGHT) / 2); // center vertically
-  for (const { letter, col } of positions) {
-    const glyph = SMALL_LETTERS[letter]!;
-    for (let r = 0; r < glyph.length; r++) {
-      moveTo(vertOffset + r, col * 2);
-      let line = "";
-      for (const ch of glyph[r]!) {
-        if (ch === "\u2588" || ch === "█") {
-          line += color + BLOCK + RESET;
-        } else {
-          line += "  ";
-        }
-      }
-      process.stdout.write(line);
-    }
-  }
-}
-
-// Render the final full grid
-function renderFinalGrid(): void {
-  for (let r = 0; r < ROWS; r++) {
-    moveTo(r, 0);
+async function animate(): Promise<void> {
+  console.log("");
+  for (const row of GRID) {
     let line = "";
-    for (const cell of GRID[r]!) {
+    for (const cell of row) {
       if (cell) {
         line += hexToAnsi(cell) + BLOCK + RESET;
       } else {
         line += "  ";
       }
     }
-    process.stdout.write(line);
+    console.log(line);
+    await sleep(200);
   }
+  console.log("");
+  console.log("Welcome to Build at your command-line. Try: What is new at Build for my project?");
+  console.log("");
 }
 
-async function animate(): Promise<void> {
-  hideCursor();
-  clearScreen();
-
-  const spacing = 6; // cols between small letters
-  const finalPositions = LETTER_ORDER.map((_, i) => i * spacing + 2);
-
-  // Phase 1: Letters walk in from the right, D first then L I U B
-  const walkOrder = ["D", "L", "I", "U", "B"];
-  const entered: { letter: string; col: number }[] = [];
-  const entryColor = "\x1b[38;2;46;152;198m"; // Build blue
-  const stageWidth = COLS;
-
-  for (let li = 0; li < walkOrder.length; li++) {
-    const letter = walkOrder[li]!;
-    // Target position: place them left-to-right as B U I L D once all arrive
-    const targetCol = finalPositions[LETTER_ORDER.indexOf(letter)]!;
-
-    // Slide in from right
-    for (let col = stageWidth; col >= targetCol; col--) {
-      clearScreen();
-      renderSmallLetters(entered, entryColor);
-      renderSmallLetters([{ letter, col }], entryColor);
-      await sleep(30);
-    }
-    entered.push({ letter, col: targetCol });
-    await sleep(100);
-  }
-
-  await sleep(400);
-
-  // Phase 2: Inflate to full grid
-  // Quick flash transition
-  for (let flash = 0; flash < 3; flash++) {
-    clearScreen();
-    await sleep(60);
-    renderSmallLetters(entered, entryColor);
-    await sleep(60);
-  }
-
-  clearScreen();
-  renderFinalGrid();
-
-  moveTo(ROWS + 1, 0);
-  showCursor();
-  process.stdout.write("\n");
-}
-
-animate().catch(() => { showCursor(); });
+animate();
