@@ -25,3 +25,11 @@ Result: Discussion of approaches — figlet, frame animation, ANSI cursor codes,
 > The goal is to do something fun with the hero image on https://build.microsoft.com/ We may have the font details, but if you can also do BUILD in capitals outlined simple colors (64, 256?)
 
 Result: Replaced hello world with a "BUILD" renderer. Each letter is a hand-drawn pixel grid (outlined block style matching the Build hero). Renders using 256-color ANSI with random bright colors per block — each run looks different. Uses `██` (full block) characters for square pixels.
+
+---
+
+## Prompt 4
+
+> the colors are not completely random, they seem to be simple transition for primary colors like red green blue yellow, Microsoft house style
+
+Result: Switched from random palette picks to smooth gradient transitions using 24-bit true color ANSI. Colors cycle through red → orange → yellow → green → cyan → blue → purple → magenta along the outline path. Random offset per run so it starts at a different point each time. Matches the Build hero style of flowing primary color bands.
